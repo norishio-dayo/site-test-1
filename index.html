@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+
+<title>PRIVATE CONTENT | Age Verification</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #101116;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    background: #1a1c23;
+    border: 1px solid #30333d;
+    border-radius: 16px;
+    padding: 35px 25px;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.tag {
+    display: inline-block;
+    background: #b52235;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 22px 0 12px;
+}
+
+.description {
+    color: #a6a9b3;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.question {
+    margin: 35px 0 20px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    flex: 1;
+    padding: 15px 5px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yes {
+    background: #b52235;
+}
+
+.no {
+    background: #343741;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.footer {
+    color: #686c77;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+#result {
+    display: none;
+}
+
+/* 全画面動画 */
+#player {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    z-index: 100;
+}
+
+.video {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+#result.active {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: #000;
+    box-shadow: none;
+    z-index: 99;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 年齢確認画面 -->
+<div class="container" id="gate">
+
+    <div class="tag">18+ ONLY</div>
+
+    <h1>PRIVATE CONTENT</h1>
+
+    <p class="description">
+        この先には18歳以上を対象とした<br>
+        コンテンツが含まれます。
+    </p>
+
+    <div class="question">
+        あなたは18歳以上ですか？
+    </div>
+
+    <div class="buttons">
+
+        <button class="yes" onclick="enterSite()">
+            はい（18歳以上）
+        </button>
+
+        <button class="no" onclick="leaveSite()">
+            いいえ
+        </button>
+
+    </div>
+
+    <div class="footer">
+        AGE VERIFICATION SYSTEM v2.0
+        <br>
+        ※これはジョークサイトです。
+    </div>
+
+</div>
+
+<!-- 動画画面 -->
+<div id="result">
+
+    <div id="player"></div>
+
+</div>
+
+<script>
+
+// 「はい」を押したとき
+function enterSite() {
+
+    // 年齢確認画面を非表示
+    document.getElementById("gate").style.display = "none";
+
+    // 動画画面を表示
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.classList.add("active");
+
+    // Rick Astley公式動画の埋め込み
+    document.getElementById("player").innerHTML =
+        '<iframe class="video" ' +
+        'src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1" ' +
+        'title="Never Gonna Give You Up" ' +
+        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" ' +
+        'allowfullscreen></iframe>';
+
+}
+
+// 「いいえ」を押したとき
+function leaveSite() {
+
+    document.getElementById("gate").innerHTML =
+        '<h1>ACCESS DENIED</h1>' +
+        '<p class="description">' +
+        '年齢条件を満たしていないため、アクセスできません。' +
+        '</p>';
+
+}
+
+</script>
+
+</body>
+</html>
